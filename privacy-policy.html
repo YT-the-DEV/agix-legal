@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AGIX Privacy Policy</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 780px; margin: 0 auto; padding: 32px 20px; line-height: 1.65; color: #0f172a; background: #f8fafc; }
+    h1 { font-size: 28px; margin-bottom: 4px; }
+    .meta { color: #475569; font-size: 14px; margin-bottom: 28px; }
+    h2 { font-size: 18px; margin-top: 28px; color: #064e3b; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <h1>AGIX Privacy Policy</h1>
+  <p class="meta">Effective Date: December 12, 2026 &bull; Publisher: Zelex Studio</p>
+
+  <p>AGIX is a fitness, nutrition, and habit-discipline mobile application designed for adults aged 18 and older. This Privacy Policy explains how we collect, process, store, and protect your data when you use AGIX.</p>
+
+  <h2>1. Eligibility &amp; 18+ Age Confirmation</h2>
+  <p>AGIX is intended strictly for users aged 18 or older. During onboarding we verify age eligibility and store only a boolean confirmation flag and confirmation timestamp (never your raw date of birth) in your cloud profile.</p>
+
+  <h2>2. Account &amp; Cloud Sync (Supabase)</h2>
+  <p>When you sign up via email or Google Sign-In, AGIX uses <strong>Supabase</strong> (Authentication, PostgreSQL database, and Edge Functions) to authenticate your session and sync your profile metrics, daily habits, workouts, custom workout schedules, logged meals, optional personalization settings, and subscription status across devices. Guest sessions store data locally on your device.</p>
+
+  <h2>3. AI Coaching, Vision &amp; Voice Processing (Gemini, NVIDIA NIM, Groq)</h2>
+  <ul>
+    <li><strong>AI Text &amp; Voice Coaching:</strong> Coaching prompts, optional personalization preferences (when you explicitly opt in), and voice transcripts are routed through our secure Supabase Edge Function (<code>ai-proxy</code>) to third-party AI inference providers: <strong>Google Gemini</strong>, <strong>NVIDIA NIM</strong>, and <strong>Groq</strong>.</li>
+    <li><strong>Identity Stripping:</strong> AGIX masks your display name using a generic <code>{NAME}</code> placeholder before AI transmission and excludes your email and account identifiers from AI provider prompts. Please avoid typing personal contact or sensitive medical details into chat messages.</li>
+    <li><strong>Meal Photo Camera &amp; Gallery:</strong> When you use Meal Vision scanning, AGIX strips EXIF, GPS location, and camera metadata on your device prior to sending the image bytes to AI Vision providers (Gemini / NVIDIA NIM) for calorie and macro estimation. Images are not stored in our database.</li>
+    <li><strong>Microphone &amp; Voice Coaching:</strong> Microphone audio is captured only while you actively use Voice Coaching mode, using on-device speech recognition or temporary encrypted audio transcription via Gemini / Groq Whisper.</li>
+  </ul>
+
+  <h2>4. Subscriptions &amp; Billing (Google Play &amp; RevenueCat)</h2>
+  <p>AGIX Pro subscriptions are processed exclusively by <strong>Google Play Billing</strong> and managed via <strong>RevenueCat</strong>. We link your subscription status using your opaque Supabase user ID (<code>app_user_id</code>) and store your entitlement status and expiration timestamp. AGIX never collects or stores your payment card or bank credentials.</p>
+
+  <h2>5. Bug &amp; Feedback Reports</h2>
+  <p>If you submit feedback or a bug report from Settings, we store your rating, message text, app version, platform, and user ID in Supabase to investigate and resolve issues.</p>
+
+  <h2>6. Your Controls, Consent Withdrawal &amp; Deletion</h2>
+  <ul>
+    <li><strong>Personalization Consent:</strong> Optional personalization and AI memory are strictly opt-in. You can withdraw consent at any time in <em>Account Center</em>, permanently clearing stored preferences and coach memory.</li>
+    <li><strong>Account Erasure:</strong> You can permanently delete your account and all associated cloud and local records anytime in <em>Account Center &rarr; Delete Account</em>.</li>
+    <li><strong>No Ad Tracking or Data Sales:</strong> We never sell your personal data or share it for third-party advertising.</li>
+  </ul>
+
+  <h2>7. Contact</h2>
+  <p>For privacy inquiries or support requests, reach us through the in-app Support section or via Zelex Studio support channels.</p>
+</body>
+</html>
