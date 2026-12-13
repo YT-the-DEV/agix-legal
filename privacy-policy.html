@@ -25,12 +25,12 @@
   <h2>2. Account &amp; Cloud Sync (Supabase)</h2>
   <p>When you sign up via email or Google Sign-In, AGIX uses <strong>Supabase</strong> (Authentication, PostgreSQL database, and Edge Functions) to authenticate your session and sync your profile metrics, daily habits, workouts, custom workout schedules, logged meals, optional personalization settings, and subscription status across devices. Guest sessions store data locally on your device.</p>
 
-  <h2>3. AI Coaching, Vision &amp; Voice Processing (Gemini, NVIDIA NIM, Groq)</h2>
+  <h2>3. AI Coaching, Vision &amp; Voice Processing (Google Gemini)</h2>
   <ul>
-    <li><strong>AI Text &amp; Voice Coaching:</strong> Coaching prompts, optional personalization preferences (when you explicitly opt in), and voice transcripts are routed through our secure Supabase Edge Function (<code>ai-proxy</code>) to third-party AI inference providers: <strong>Google Gemini</strong>, <strong>NVIDIA NIM</strong>, and <strong>Groq</strong>.</li>
+    <li><strong>AI Text &amp; Voice Coaching:</strong> Coaching prompts, optional personalization preferences (when you explicitly opt in), and voice transcripts are routed through our secure Supabase Edge Function (<code>ai-proxy</code>) to <strong>Google Gemini</strong>.</li>
     <li><strong>Identity Stripping:</strong> AGIX masks your display name using a generic <code>{NAME}</code> placeholder before AI transmission and excludes your email and account identifiers from AI provider prompts. Please avoid typing personal contact or sensitive medical details into chat messages.</li>
-    <li><strong>Meal Photo Camera &amp; Gallery:</strong> When you use Meal Vision scanning, AGIX strips EXIF, GPS location, and camera metadata on your device prior to sending the image bytes to AI Vision providers (Gemini / NVIDIA NIM) for calorie and macro estimation. Images are not stored in our database.</li>
-    <li><strong>Microphone &amp; Voice Coaching:</strong> Microphone audio is captured only while you actively use Voice Coaching mode, using on-device speech recognition or temporary encrypted audio transcription via Gemini / Groq Whisper.</li>
+    <li><strong>Meal Photo Camera &amp; Gallery:</strong> When you use Meal Vision scanning, AGIX strips EXIF, GPS location, and camera metadata on your device prior to sending the image bytes to <strong>Google Gemini</strong> Vision for calorie and macro estimation. Images are not stored in our database.</li>
+    <li><strong>Microphone &amp; Voice Coaching:</strong> Microphone audio is captured only while you actively use Voice Coaching mode, using on-device speech recognition or temporary encrypted audio transcription via Google Gemini.</li>
   </ul>
 
   <h2>4. Subscriptions &amp; Billing (Google Play &amp; RevenueCat)</h2>
